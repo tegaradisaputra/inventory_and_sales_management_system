@@ -8,8 +8,15 @@ $method = $_SERVER['REQUEST_METHOD'];
 if($uri === '/' && $method === 'GET') {
     echo "home page";
 } elseif ($uri === '/products' && $method === 'POST') {
-    echo "products saved";
-    header('location: /products');
+    var_dump($_POST);
+
+    if(empty($_POST['name']) || !is_numeric($_POST['price']) || $_POST['price'] <= 0 || !is_numeric($_POST['stock']) || $_POST['stock'] < 0) {
+        echo "data tidak valid";
+        exit;
+    }
+
+    echo "data valid";
+    // header('location: /products');
     exit;
 } elseif ($uri === '/products' && $method === 'GET') {
     $controller = new ProductController();
@@ -17,8 +24,6 @@ if($uri === '/' && $method === 'GET') {
     $data = $controller->index();
     
     require __DIR__ . '/views/products/index.php';
-
-    echo "get products";
 } elseif($uri === '/products/create' && $method === 'GET') {
     echo "create product";
 } else {
